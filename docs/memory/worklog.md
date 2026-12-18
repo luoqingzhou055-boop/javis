@@ -23,3 +23,9 @@
 
 - 新增 `AGENTS.md`，约定安全边界、验证要求、Git 规则和记忆维护流程。
 - 新增 `docs/memory/` 下的规则、项目事实、决策、工作日志和当前交接，并在根目录 `README.md` 增加入口。
+
+### 提交并推送
+
+- 将 `AGENTS.md`、分层记忆文档和 `README.md` 入口作为提交 `2a2ff7e`（`docs: add agent rules and layered memory handoff`）提交。
+- 成功推送到 `origin/main`，远端分支从 `8a29c08` 更新到 `2a2ff7e`。
+- 验证：本地 `HEAD` 与 `origin/main` 指向同一提交，工作区干净。
