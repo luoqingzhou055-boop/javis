@@ -1,0 +1,5 @@
+.venv-esptool/
+.tools/
+firmware/artifacts/
+vendor/xiaozhi-esp32/
+vendor/esp-idf/

@@ -1,0 +1,101 @@
+diff --git a/main/boards/bread-compact-wifi-lcd/compact_wifi_board_lcd.cc b/main/boards/bread-compact-wifi-lcd/compact_wifi_board_lcd.cc
+index 431cc43..481f945 100644
+--- a/main/boards/bread-compact-wifi-lcd/compact_wifi_board_lcd.cc
++++ b/main/boards/bread-compact-wifi-lcd/compact_wifi_board_lcd.cc
+@@ -57,9 +57,9 @@ static const gc9a01_lcd_init_cmd_t gc9107_lcd_init_cmds[] = {
+ };
+ #endif
+  
+-#define TAG "CompactWifiBoardLCD"
++#define TAG "JavisS3St7789PdmBoard"
+ 
+-class CompactWifiBoardLCD : public WifiBoard {
++class JavisS3St7789PdmBoard : public WifiBoard {
+ private:
+  
+     Button boot_button_;
+@@ -139,7 +139,7 @@ private:
+     }
+ 
+ public:
+-    CompactWifiBoardLCD() :
++    JavisS3St7789PdmBoard() :
+         boot_button_(BOOT_BUTTON_GPIO) {
+         InitializeSpi();
+         InitializeLcdDisplay();
+@@ -157,13 +157,9 @@ public:
+     }
+ 
+     virtual AudioCodec* GetAudioCodec() override {
+-#ifdef AUDIO_I2S_METHOD_SIMPLEX
+-        static NoAudioCodecSimplex audio_codec(AUDIO_INPUT_SAMPLE_RATE, AUDIO_OUTPUT_SAMPLE_RATE,
+-            AUDIO_I2S_SPK_GPIO_BCLK, AUDIO_I2S_SPK_GPIO_LRCK, AUDIO_I2S_SPK_GPIO_DOUT, AUDIO_I2S_MIC_GPIO_SCK, AUDIO_I2S_MIC_GPIO_WS, AUDIO_I2S_MIC_GPIO_DIN);
+-#else
+-        static NoAudioCodecDuplex audio_codec(AUDIO_INPUT_SAMPLE_RATE, AUDIO_OUTPUT_SAMPLE_RATE,
+-            AUDIO_I2S_GPIO_BCLK, AUDIO_I2S_GPIO_WS, AUDIO_I2S_GPIO_DOUT, AUDIO_I2S_GPIO_DIN);
+-#endif
++        static NoAudioCodecSimplexPdm audio_codec(AUDIO_INPUT_SAMPLE_RATE, AUDIO_OUTPUT_SAMPLE_RATE,
++            AUDIO_I2S_SPK_GPIO_BCLK, AUDIO_I2S_SPK_GPIO_LRCK, AUDIO_I2S_SPK_GPIO_DOUT,
++            AUDIO_I2S_MIC_GPIO_CLK, AUDIO_I2S_MIC_GPIO_DATA);
+         return &audio_codec;
+     }
+ 
+@@ -180,4 +176,4 @@ public:
+     }
+ };
+ 
+-DECLARE_BOARD(CompactWifiBoardLCD);
++DECLARE_BOARD(JavisS3St7789PdmBoard);
+diff --git a/main/boards/bread-compact-wifi-lcd/config.h b/main/boards/bread-compact-wifi-lcd/config.h
+index 12d3802..c8039b6 100644
+--- a/main/boards/bread-compact-wifi-lcd/config.h
++++ b/main/boards/bread-compact-wifi-lcd/config.h
+@@ -6,28 +6,15 @@
+ #define AUDIO_INPUT_SAMPLE_RATE  16000
+ #define AUDIO_OUTPUT_SAMPLE_RATE 24000
+ 
+-// 如果使用 Duplex I2S 模式，请注释下面一行
+-#define AUDIO_I2S_METHOD_SIMPLEX
++// LMD2718 PDM microphone: CLK -> GPIO5, DATA -> GPIO6.
++#define AUDIO_I2S_MIC_GPIO_CLK  GPIO_NUM_5
++#define AUDIO_I2S_MIC_GPIO_DATA GPIO_NUM_6
+ 
+-#ifdef AUDIO_I2S_METHOD_SIMPLEX
+-
+-#define AUDIO_I2S_MIC_GPIO_WS   GPIO_NUM_4
+-#define AUDIO_I2S_MIC_GPIO_SCK  GPIO_NUM_5
+-#define AUDIO_I2S_MIC_GPIO_DIN  GPIO_NUM_6
++// NS4168 I2S amplifier: DOUT -> GPIO7, BCLK -> GPIO15, LRCK -> GPIO16.
+ #define AUDIO_I2S_SPK_GPIO_DOUT GPIO_NUM_7
+ #define AUDIO_I2S_SPK_GPIO_BCLK GPIO_NUM_15
+ #define AUDIO_I2S_SPK_GPIO_LRCK GPIO_NUM_16
+ 
+-#else
+-
+-#define AUDIO_I2S_GPIO_WS GPIO_NUM_4
+-#define AUDIO_I2S_GPIO_BCLK GPIO_NUM_5
+-#define AUDIO_I2S_GPIO_DIN  GPIO_NUM_6
+-#define AUDIO_I2S_GPIO_DOUT GPIO_NUM_7
+-
+-#endif
+-
+-
+ #define BUILTIN_LED_GPIO        GPIO_NUM_48
+ #define BOOT_BUTTON_GPIO        GPIO_NUM_0
+ #define TOUCH_BUTTON_GPIO       GPIO_NUM_NC
+diff --git a/main/boards/bread-compact-wifi-lcd/config.json b/main/boards/bread-compact-wifi-lcd/config.json
+index 747b25d..4762fff 100644
+--- a/main/boards/bread-compact-wifi-lcd/config.json
++++ b/main/boards/bread-compact-wifi-lcd/config.json
+@@ -1,9 +1,9 @@
+ {
+-    "type": "bread-compact-wifi-lcd",
++    "type": "javis-s3-st7789-pdm",
+     "target": "esp32s3",
+     "builds": [
+         {
+-            "name": "bread-compact-wifi-lcd",
++            "name": "javis-s3-st7789-pdm",
+             "sdkconfig_append": [
+                 "CONFIG_LCD_ST7789_240X320=y"
+             ]
